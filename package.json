@@ -4,6 +4,10 @@
   "description": "Unified abstraction for obsidian setting ui with support für tabs",
   "author": "Dirk Brenckmann <db.developer@gmx.de>",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/db-developer/ts-obsidian-ui-settings.git"
+  },
   "main": "index.js",
   "module": "index.js",
   "types": "index.d.ts",
