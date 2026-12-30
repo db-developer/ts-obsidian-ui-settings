@@ -74,8 +74,6 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
         // @ts-expect-error App not required for test
         super(undefined, plugin, subTabs, defaultSubTabId);
       }
-
-      override display() {}
     }
 
 
@@ -95,7 +93,7 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
       const container = createMockElement();
       tab.containerEl = container;
 
-      const displaySpy = vi.spyOn(tab, "display");
+      const renderSpy = vi.spyOn(tab as any, "renderPage").mockImplementation(() => {});
 
       tab.renderNavigation(container);
 
@@ -107,12 +105,12 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
       buttons[1]._listener();
       expect(tab.activeSubTabId).toBe("tab2");
-      expect(displaySpy).toHaveBeenCalledTimes(1);
+      expect(renderSpy).toHaveBeenCalledTimes(1);
 
-      displaySpy.mockClear();
+      renderSpy.mockClear();
       buttons[1]._listener();
       expect(tab.activeSubTabId).toBe("tab2");
-      expect(displaySpy).not.toHaveBeenCalled();
+      expect(renderSpy).not.toHaveBeenCalled();
     });
 
     test("context.saveSettings triggers plugin.saveSettings", async () => {
@@ -139,6 +137,13 @@ describe(`Running ${(fileURLToPath(import.meta.url).split(path.sep).join("/").sp
 
       await subTab1.lastContext.saveSettings();
       expect(saveSpy).toHaveBeenCalledTimes(1);
+    });
+
+    test.each([ null, undefined ])("throws if the container is %s", value => {
+      const tab = new TestTab(new DummyPlugin() as any, { tab1: new TestSubTab("Tab One") }, "tab1") as any;
+
+      expect(() => tab.renderNavigation(value)).toThrow("'containerEl' is missing");
+      expect(() => tab.renderActiveSubTab(value)).toThrow("'containerEl' is missing");
     });
   });
 });

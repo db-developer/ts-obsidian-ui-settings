@@ -78,6 +78,31 @@ describe(
         expect(tab.activeSubTabId).toBe("general");
       });
 
+      describe("Testing invalid parameters", () => {
+        class TestTab extends PluginSettingsTabWithSubTabs<any, any> {
+          constructor(plugin: any, subTabs: any, defaultSubTabId: any) {
+            super({} as App, plugin, subTabs, defaultSubTabId as never);
+          }
+        }
+        const subTabs = { general: { header: "General", render() { /* noop */ } } };
+
+        test.each([ null, undefined ])("throws if the plugin is %s", value => {
+          expect(() => new TestTab(value, subTabs, "general")).toThrow("'plugin' is missing");
+        });
+
+        test.each([ null, undefined ])("throws if the sub-tabs are %s", value => {
+          expect(() => new TestTab({}, value, "general")).toThrow("'subTabs' is missing");
+        });
+
+        test.each([ null, undefined, "unknown", "toString" ])("throws if the default sub-tab is %s", value => {
+          expect(() => new TestTab({}, subTabs, value)).toThrow(`the default sub-tab '${value}' is not registered`);
+        });
+
+        test.each([ null, undefined ])("accepts the default sub-tab %s if there are no sub-tabs", value => {
+          expect(() => new TestTab({}, {}, value)).not.toThrow();
+        });
+      });
+
     });
   }
 );
