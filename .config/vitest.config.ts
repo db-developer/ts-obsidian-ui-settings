@@ -25,7 +25,8 @@ export default defineConfig({
         "**/test/**",               // alles im test-Ordner
         "**/*.test.ts",             // einzelne Testdateien
         "**/*.spec.ts"
-      ]
+      ],
+      thresholds: { lines: 100, statements: 100, functions: 100, branches: 100 }
     }
   },
   resolve: {

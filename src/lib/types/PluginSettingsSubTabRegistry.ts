@@ -49,7 +49,7 @@ import type { PluginSettingsSubTabIdMap } from "./PluginSettingsSubTabIdMap";
  * ```
  */
 export type PluginSettingsSubTabRegistry<
-  TSettings,
+  TSettings extends object,
   TTabIds extends PluginSettingsSubTabIdMap
 > = {
   [K in PluginSettingsSubTabId<TTabIds>]:

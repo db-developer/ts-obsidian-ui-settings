@@ -123,6 +123,52 @@ export class MyPluginSettingsTab extends PluginSettingsTabWithSubTabs<
 this.addSettingTab(new MyPluginSettingsTab(this.app, this));
 ```
 
+### 6. React When the Page Is Opened (Optional)
+
+Override `onOpen()`. It is called whenever the page is opened, but not when the
+user changes the sub-tab:
+
+```ts
+protected override onOpen(): void {
+  // Obsidian can show the settings in a window of their own
+  attachStyles(this.containerEl.ownerDocument);
+}
+```
+
+### 7. Style the Page
+
+The package contains no CSS. Style these classes in the `styles.css` of the plugin:
+
+| Class | Element |
+| --- | --- |
+| `plugin-settings-subtabs-group` | the group of Obsidian around the page |
+| `plugin-settings-subtabs` | the page |
+| `plugin-settings-subtab-nav` | the navigation |
+| `plugin-settings-subtab-nav-tab` | a tab of the navigation |
+| `plugin-settings-subtab-nav-tab-active` | the active tab, in addition |
+| `plugin-settings-subtab-nav-tab-name` | the header of a tab |
+| `plugin-settings-subtab-content` | the content of the active sub-tab |
+
+Obsidian draws groups of settings as a card. To show the page without it:
+
+```css
+.plugin-settings-subtabs-group {
+  --setting-items-background: transparent;
+  --setting-items-border-width: 0;
+  --setting-items-padding-x: 0;
+}
+```
+
+---
+
+## Upgrade from 1.x
+
+- **Obsidian 1.13.0** or later is required. Raise `minAppVersion` of the plugin if
+  it is lower.
+- If the plugin overrides `display()`, override `onOpen()` instead, without
+  calling `super`.
+- Sub-tabs need no changes.
+
 ---
 
 ## Build & Test
@@ -192,7 +238,8 @@ constructor(
 - `activeSubTabId` – currently active sub-tab identifier
 
 **Methods:**
-- `display()` – renders the navigation and the active sub-tab
+- `getSettingDefinitions()`: describes the page for Obsidian, which renders it; do not override it
+- `onOpen()`: called whenever the page is opened; does nothing by default
 - `renderNavigation(containerEl: HTMLElement)` – renders tab buttons
 - `renderActiveSubTab(containerEl: HTMLElement)` – renders the currently active sub-tab
 

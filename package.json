@@ -4,6 +4,10 @@
   "description": "Unified abstraction for obsidian setting ui with support für tabs",
   "author": "Dirk Brenckmann <db.developer@gmx.de>",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/db-developer/ts-obsidian-ui-settings.git"
+  },
   "main": "index.js",
   "module": "index.js",
   "types": "index.d.ts",
@@ -32,7 +36,7 @@
     "ROADMAP.md"
   ],
   "peerDependencies": {
-    "obsidian": ">=1.5.0"
+    "obsidian": ">=1.13.0"
   },
   "peerDependenciesMeta": {
     "obsidian": {
@@ -49,7 +53,7 @@
     "@vitest/coverage-v8": "^4.0.15",
     "@vitest/ui": "^4.0.15",
     "jsdom": "^27.4.0",
-    "obsidian": "^1.10.2-1",
+    "obsidian": "1.13.0",
     "prettier": "^3.7.4",
     "prettier-plugin-align": "^0.0.1-alpha.1",
     "rollup": "^4.53.1",
